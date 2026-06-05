@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Niya P – Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --surface: #18181c;
+      --border: #2a2a32;
+      --accent: #c8f04a;
+      --accent2: #7effd4;
+      --text: #e8e8e0;
+      --muted: #7a7a88;
+      --heading-font: 'Cormorant Garamond', serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,240,74,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,240,74,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      padding: 3rem 3rem 2.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Corner accents */
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+    }
+    .card::before {
+      top: -2px; left: -2px;
+      border-top: 3px solid var(--accent);
+      border-left: 3px solid var(--accent);
+    }
+    .card::after {
+      bottom: -2px; right: -2px;
+      border-bottom: 3px solid var(--accent);
+      border-right: 3px solid var(--accent);
+    }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.8rem, 8vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 0.15em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    h1 span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 80%);
+      margin: 1.8rem 0;
+      opacity: 0;
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #c8c8be;
+      opacity: 0;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .info-list li:nth-child(1) { animation-delay: 0.55s; }
+    .info-list li:nth-child(2) { animation-delay: 0.65s; }
+    .info-list li:nth-child(3) { animation-delay: 0.75s; }
+    .info-list li:nth-child(4) { animation-delay: 0.85s; }
+
+    .bullet {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .bullet::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid var(--accent2);
+      color: var(--accent2);
+    }
+
+    .contact-block {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 1s ease both;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .contact-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 0.82rem;
+      color: var(--accent2);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200,240,74,0.5); }
+      50%       { box-shadow: 0 0 0 6px rgba(200,240,74,0); }
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="label">Portfolio · 2025</p>
+    <h1>Niya <span>P</span></h1>
+    <p class="label" style="margin-top:0.3rem; margin-bottom:0;">Profile</p>
+
+    <div class="divider"></div>
+
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      Open to opportunities
+    </div>
+
+    <ul class="info-list">
+      <li>
+        <span class="bullet"></span>
+        <div>
+          BCA 3rd year student with hands-on skills in
+          <div class="skills-row" style="margin-top:0.5rem;">
+            <span class="tag">Python</span>
+            <span class="tag">Excel</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="bullet"></span>
+        <span>Completed online courses from <strong style="color:var(--text)">IIT Bombay</strong> and currently an intern at <strong style="color:var(--text)">IIT Palakkad</strong>.</span>
+      </li>
+      <li>
+        <span class="bullet"></span>
+        <span>Has a decent following on <strong style="color:var(--text)">LinkedIn</strong> and an active professional presence.</span>
+      </li>
+      <li>
+        <span class="bullet"></span>
+        <span>Actively looking for <strong style="color:var(--text)">Data Analyst</strong> and <strong style="color:var(--text)">Programmer</strong> roles.</span>
+      </li>
+    </ul>
+
+    <div class="contact-block">
+      <div class="contact-item">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">123984</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">niya</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
